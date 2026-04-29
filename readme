@@ -1,0 +1,25 @@
+Driver App
+      |
+      | MQTT offer / driver action
+      v
+DriverService
+  - receive assignment from matching-service
+  - reserve driver and enrich with routing
+  - publish offer to driver app over MQTT
+  - emit accept/reject/timeout/cancel to order-service
+      ^
+      |
+      | assignment event
+      |
+MatchingService
+  - read Redis Geo directly
+  - choose candidate by matching rules
+  - publish assignment event to driver-service
+      ^
+      |
+      | MQTT location -> GeoService -> Redis Geo
+      |
+GeoService
+  - receive driver location from frontend
+  - persist location history
+  - update Redis Geo

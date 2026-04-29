@@ -1,0 +1,19 @@
+﻿syntax = "proto3";
+
+package drivercancel;
+
+option go_package = "dift_backend_go/driver-service/proto/drivercancelpb;drivercancelpb";
+
+message PassengerCancelRequest {
+  string order_id = 1;
+  string user_id = 2;
+  int64 timestamp = 3;
+  string reason = 4;
+}
+
+message DriverCancelResponse {
+  string order_id = 1;
+  string driver_id = 2;
+  string status = 3; // cancelled | failed
+  int64 timestamp = 4;
+}

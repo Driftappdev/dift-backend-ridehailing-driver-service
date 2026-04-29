@@ -1,0 +1,59 @@
+# ================================
+# DriverService Configuration
+# ================================
+
+server:
+  grpc_port: 50056
+  log_level: "debug"
+
+redis:
+  geo:
+    address: "redis:6379"
+    password: ""
+    db: 0
+    geoKey: "geo:drivers:realtime:matching"
+  status:
+    address: "redis:6379"
+    password: ""
+    db: 2
+    statusKey: "driver_status"
+
+nats_event:
+  url: "nats://nats:4222"
+  queue_group: "driver_service_group"
+  assignment_subject: "notification.driver.assignment"
+  action_subject: "driver.action.events"
+  matching_response_subject: "driver.matching.response.events"
+  order_update_subject: "driver.order.update.events"
+  passenger_cancel_subject: "order-cancel-driver"
+  order_cancel_subject: "notification.cancel.events"
+
+event_bus:
+  brokers: ["nats://nats:4222"]
+  consumerTopic: "notification.driver.assignment"
+  consumerGroup: "driver_service_group"
+  matchingEventTopic: "matching-events"
+  actionConsumerTopic: "driver.action.events"
+  orderUpdateTopic: "driver.order.update.events"
+  passengerCancelTopic: "order-cancel-driver"
+  orderCancelTopic: "notification.cancel.events"
+
+mqtt:
+  broker: "tcp://mqtt-broker:1883"
+  clientID: "driver-service-consumer-1"
+  username: ""
+  password: ""
+  assignmentTopic: "ui/driver/notification"
+  qos: 1
+
+directions:
+  url: "directions-service:50058"
+
+postgres:
+  enabled: true
+  dsn: "postgres://postgres:postgres@postgres:5432/driver_service?sslmode=disable"
+
+status_service:
+  grpc_port: 50057
+  redisKey: "driver_status"
+  ttl_seconds: 300

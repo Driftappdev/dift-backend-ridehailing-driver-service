@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package driver;
+
+option go_package = "dift_backend_go/driver-service/internal/pb";
+
+import "google/protobuf/timestamp.proto";
+
+// ส่งตำแหน่งคนขับไป DriverService/GeoService
+message LocationUpdate {
+  string driver_id = 1;
+  double latitude = 2;
+  double longitude = 3;
+  google.protobuf.Timestamp timestamp = 4;
+}
+
+// Event จาก Matching Service
+message RideAssignment {
+  string route_id = 1;
+  string driver_id = 2;
+
+  LocationUpdate driver_location = 3;
+  LocationUpdate pickup_location = 4;
+  LocationUpdate dropoff_location = 5;
+
+  string passenger_name = 6;
+  double price = 7;
+  double distance_driver_to_pickup = 8;
+  double distance_pickup_to_dropoff = 9;
+  int32 duration_total = 10;
+  string route_polyline = 11;
+}
